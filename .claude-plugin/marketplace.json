@@ -12,7 +12,7 @@
       "name": "cloudy",
       "source": "./plugins/cloudy",
       "description": "Publish HTML pages and docs to a stable link, then read, fix, reply to and resolve the comments people leave on them.",
-      "version": "0.3.4",
+      "version": "0.3.5",
       "category": "productivity",
       "homepage": "https://usecloudy.ai"
     },
@@ -20,7 +20,7 @@
       "name": "cloudtifact",
       "source": "./plugins/cloudtifact",
       "description": "Moved to cloudy: this is the old name, kept for a while so existing installs keep working. Install cloudy instead.",
-      "version": "0.3.4",
+      "version": "0.3.5",
       "category": "productivity",
       "homepage": "https://usecloudy.ai"
     }

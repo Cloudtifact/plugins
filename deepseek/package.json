@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-cloudy",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "description": "Publish HTML pages and docs to a stable link, then read, fix, reply to and resolve the comments people leave on them.",
   "keywords": [
     "dsh",

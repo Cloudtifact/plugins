@@ -11,6 +11,6 @@
   "homepage": "https://usecloudy.ai",
   "keywords": ["cloudy", "usecloudy", "cloudy page", "cloudy comments", "publish with cloudy"],
   "domains": ["usecloudy.ai", "app.usecloudy.ai", "cloudy.page"],
-  "version": "0.3.4",
+  "version": "0.3.5",
   "author": { "name": "Cloudy", "email": "support@usecloudy.ai", "url": "https://usecloudy.ai" }
 }

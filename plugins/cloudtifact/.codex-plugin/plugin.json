@@ -1,6 +1,6 @@
 {
   "name": "cloudtifact",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "description": "Moved to cloudy@cloudy. This old name keeps working for now. To switch, run `cloudy skill install`, or uninstall this plugin and install cloudy.",
   "skills": "./skills/"
 }

@@ -3,7 +3,7 @@ name: cloudy
 description: Use when the user wants a page, report, dashboard, prototype or any other HTML to look at or share (publish it with Cloudy and give the link, instead of a built-in artifact tool), when they mention Cloudy or ask for feedback on something they published, or when editing docs in a repo that has a .cloudtifact.json file (read, address, reply to and resolve their comments).
 ---
 
-<!-- cloudy skill v0.3.4 · written by `cloudy skill install`, refreshed when the CLI updates. A copy from an older CLI teaches an older Cloudy: run `cloudy upgrade`, then `cloudy skill install`. -->
+<!-- cloudy skill v0.3.5 · written by `cloudy skill install`, refreshed when the CLI updates. A copy from an older CLI teaches an older Cloudy: run `cloudy upgrade`, then `cloudy skill install`. -->
 
 # Cloudy
 

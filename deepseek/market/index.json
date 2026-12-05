@@ -14,7 +14,7 @@
       "metadata": { "keywords": ["cloudy", "publish", "html", "comments", "docs", "skill"] },
       "versions": [
         {
-          "version": "0.3.4",
+          "version": "0.3.5",
           "publishTimestamp": 1794268800,
           "source": { "type": "npm" },
           "engines": { "dsh": ">=0.2.1-rc.0 <0.3.0" }
