@@ -1,12 +1,13 @@
 {
   "name": "cloudtifact",
-  "description": "Publish HTML pages and docs to a stable link, then read, fix, reply to and resolve the comments people leave on them.",
-  "version": "0.3.1",
+  "displayName": "Cloudy (moved to cloudy)",
+  "version": "0.3.4",
+  "description": "Moved to cloudy@cloudy. This old name keeps working for now. To switch, run `cloudy skill install`, or uninstall this plugin and install cloudy.",
   "author": {
     "name": "Cloudy",
-    "email": "support@cloudtifact.com"
+    "email": "support@usecloudy.ai"
   },
-  "homepage": "https://cloudtifact.com",
+  "homepage": "https://usecloudy.ai",
   "repository": "https://github.com/Cloudtifact/plugins",
   "license": "MIT",
   "keywords": [
@@ -17,7 +18,16 @@
     "artifacts",
     "comments",
     "feedback",
-    "review"
+    "review",
+    "mcp"
   ],
-  "logo": ".claude-plugin/icon.png"
+  "category": "productivity",
+  "tags": [
+    "publish",
+    "comments",
+    "review",
+    "mcp"
+  ],
+  "logo": "logo.png",
+  "mcpServers": "./.mcp.json"
 }
