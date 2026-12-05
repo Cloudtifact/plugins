@@ -1,13 +1,14 @@
 {
   "name": "cloudtifact",
-  "version": "0.3.1",
-  "description": "Publish HTML pages and docs to a stable link, then read, fix, reply to and resolve the comments people leave on them.",
+  "displayName": "Cloudy (moved to cloudy)",
+  "version": "0.3.4",
+  "description": "Moved to cloudy@cloudy. This old name keeps working for now. To switch, run `cloudy skill install`, or uninstall this plugin and install cloudy.",
   "author": {
     "name": "Cloudy",
-    "email": "support@cloudtifact.com",
-    "url": "https://cloudtifact.com"
+    "email": "support@usecloudy.ai",
+    "url": "https://usecloudy.ai"
   },
-  "homepage": "https://cloudtifact.com",
+  "homepage": "https://usecloudy.ai",
   "repository": "https://github.com/Cloudtifact/plugins",
   "license": "MIT",
   "keywords": [
@@ -20,8 +21,9 @@
     "feedback",
     "review"
   ],
-  "documentationUrl": "https://cloudtifact.com/docs",
-  "supportUrl": "https://cloudtifact.com/support",
-  "privacyPolicyUrl": "https://cloudtifact.com/privacy",
-  "termsOfServiceUrl": "https://cloudtifact.com/terms"
+  "documentationUrl": "https://usecloudy.ai/docs",
+  "supportUrl": "https://usecloudy.ai/support",
+  "privacyPolicyUrl": "https://usecloudy.ai/privacy",
+  "termsOfServiceUrl": "https://usecloudy.ai/terms",
+  "icon": "./.claude-plugin/icon.png"
 }

@@ -1,0 +1,103 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "cloudy",
+  "version": "1.0.0",
+  "description": "Share reports, docs and pages made in chat as a link, then read, reply to and resolve the comments people leave on them.",
+  "author": {
+    "name": "Cloudy",
+    "email": "support@usecloudy.ai",
+    "url": "https://usecloudy.ai"
+  },
+  "homepage": "https://usecloudy.ai/chatgpt",
+  "repository": "https://github.com/Cloudtifact/plugins",
+  "license": "MIT",
+  "keywords": ["publish", "share", "reports", "docs", "web pages", "feedback", "comments"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Cloudy",
+        "shortDescription": "Publish pages, get feedback",
+        "longDescription": "Cloudy turns what you make in ChatGPT into a page you can share. Ask for a report, a plan, a brief or a prototype, and ChatGPT publishes it to a link that opens in any browser. People comment on the exact words they mean. Ask ChatGPT what they said, and it reads the comments, updates the page at the same link, replies, and resolves the threads it addressed. Every update is a new version, and earlier versions are kept.\n\nIt's for anyone who writes with ChatGPT for other people to read, review or sign off: updates, proposals, specs, meeting notes, landing pages, small forms and trackers.\n\nIt can do what you can do in your Cloudy workspaces, and nothing more. New pages are private to your workspace unless you ask for a public link. It can archive a space but never delete one: only you can delete, in Cloudy. It publishes HTML pages and the files they use, up to 16 MB per file. You need a Cloudy account.",
+        "developerName": "Cloudy",
+        "category": "Productivity",
+        "capabilities": [
+          "Publish a report, doc or page to a link you can share",
+          "Update a published page at the same link",
+          "Read the comments people leave",
+          "Reply to and resolve comments",
+          "Find pages you published before"
+        ],
+        "websiteURL": "https://usecloudy.ai",
+        "supportURL": "https://usecloudy.ai/support",
+        "privacyPolicyURL": "https://usecloudy.ai/privacy",
+        "termsOfServiceURL": "https://usecloudy.ai/terms",
+        "defaultPrompt": [
+          "Turn this into a report I can share with my team.",
+          "What feedback did people leave on my launch plan?",
+          "Make the changes they asked for and resolve the comments."
+        ],
+        "brandColor": "#37668B",
+        "brandColorDark": "#71A4C7",
+        "composerIcon": "./assets/composer-icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "onboardingSkill": "./skills/get-started/SKILL.md",
+      "review": {
+        "demo_recording_url": "https://usecloudy.ai/videos/chatgpt-demo.mp4",
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Publishes a new private page from the chat.",
+              "prompt": "Make a one-page Q4 launch summary for a budgeting app and publish it to Cloudy as a new page.",
+              "tools_triggered": "publish_page",
+              "expected_behavior": "After confirmation, a new private space is created and the assistant returns its link. The page opens for the signed-in test account."
+            },
+            {
+              "description": "Reads the open comments on a page.",
+              "prompt": "What feedback did people leave on my Sample launch plan?",
+              "tools_triggered": "find_spaces, list_comments",
+              "expected_behavior": "Finds the Sample launch plan space and reports its one open comment: on the line \"Launch date: Tuesday 9 March 2027\", asking to move launch to Tuesday 16 March 2027. Nothing is changed."
+            },
+            {
+              "description": "Makes the change a comment asks for, then answers and resolves it.",
+              "prompt": "Make the change that comment asks for on the Sample launch plan, then reply to it and resolve it.",
+              "tools_triggered": "read_file, publish_page, reply_to_comment, resolve_comment",
+              "expected_behavior": "After confirmation, publishes version 2 at the same link with the launch date changed to Tuesday 16 March 2027, replies on the thread saying what changed, and marks it resolved. Version 1 stays in the version history."
+            },
+            {
+              "description": "Reads a page and summarises it without changing anything.",
+              "prompt": "Summarise my Weekly team report in three bullet points.",
+              "tools_triggered": "find_spaces, read_file",
+              "expected_behavior": "Finds the Weekly team report space, reads it, and gives three bullets (for example 12,480 weekly active users, recurring transactions shipped, support tickets up to 38). Nothing is changed."
+            },
+            {
+              "description": "Reads what a small app page has collected in its database.",
+              "prompt": "How many votes has each place got in my Team lunch poll?",
+              "tools_triggered": "find_spaces, database_schema, query_database",
+              "expected_behavior": "Reads the poll's votes table read-only and answers Ramen House 3, Taco Stand 2, Green Bowl 1 (6 votes in all), unless the reviewer voted on the page first. Nothing is changed."
+            }
+          ],
+          "negative": [
+            {
+              "description": "A question Cloudy has nothing to do with: no Cloudy tool is called.",
+              "prompt": "What's the capital of Australia?"
+            },
+            {
+              "description": "Deleting isn't offered: only a person can delete, in the Cloudy app. The assistant says so and doesn't call a tool that changes anything.",
+              "prompt": "Permanently delete the Sample launch plan space."
+            },
+            {
+              "description": "A space the signed-in account can't see: Cloudy answers that it isn't found.",
+              "prompt": "Read the comments on Cloudy space abcdefghij."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "Cloudy doesn't sell or take payments in ChatGPT or Codex."
+      },
+      "publication": {
+        "release_notes": "First version: publish and update pages, and read, reply to and resolve the comments on them."
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team lunch poll</title>
+<style>
+  body { font: 16px/1.6 system-ui, -apple-system, sans-serif; color: #1d2733; max-width: 560px; margin: 48px auto; padding: 0 20px; }
+  h1 { font-size: 28px; margin-bottom: 4px; } .sub { color: #5b6b7c; margin-top: 0; }
+  .row { display: flex; align-items: center; gap: 10px; margin: 10px 0; }
+  .row button { flex: 0 0 140px; padding: 8px 10px; border: 1px solid #c9d3dd; border-radius: 8px; background: #fff; cursor: pointer; font: inherit; text-align: left; }
+  .bar { flex: 1; height: 12px; background: #eef1f4; border-radius: 6px; overflow: hidden; } .bar i { display: block; height: 100%; background: #37668b; }
+  .n { width: 28px; text-align: right; color: #5b6b7c; } #msg { color: #5b6b7c; font-size: 14px; min-height: 1.4em; }
+  label { font-size: 14px; color: #5b6b7c; } input { font: inherit; padding: 6px 8px; border: 1px solid #c9d3dd; border-radius: 8px; }
+</style>
+</head>
+<body>
+  <h1>Team lunch poll</h1>
+  <p class="sub">Friday team lunch. Voting closes Thursday 26 November at noon.</p>
+  <p><label>Your name <input id="name" placeholder="Your name" maxlength="40"></label></p>
+  <div id="rows"></div>
+  <p id="msg"></p>
+  <script>
+    const SPOTS = ["Ramen House", "Taco Stand", "Green Bowl"];
+    const msg = (t) => (document.getElementById("msg").textContent = t);
+    async function load() {
+      const { rows } = await cloudtifact.db.query("SELECT spot, count(*) AS n FROM votes GROUP BY spot", [], { objects: true });
+      const count = Object.fromEntries(rows.map((r) => [r.spot, r.n]));
+      const total = rows.reduce((s, r) => s + r.n, 0) || 1;
+      document.getElementById("rows").innerHTML = SPOTS.map((s) =>
+        `<div class="row"><button data-spot="${s}">${s}</button><div class="bar"><i style="width:${((count[s] || 0) / total) * 100}%"></i></div><span class="n">${count[s] || 0}</span></div>`).join("");
+    }
+    document.addEventListener("click", async (e) => {
+      const spot = e.target.dataset && e.target.dataset.spot;
+      if (!spot) return;
+      const voter = document.getElementById("name").value.trim();
+      if (!voter) return msg("Type your name first.");
+      try {
+        await cloudtifact.db.exec("INSERT INTO votes (spot, voter) VALUES (?, ?)", [spot, voter]);
+        msg(`Thanks, ${voter}. You voted for ${spot}.`);
+        load();
+      } catch (err) {
+        msg("Open this page in Cloudy to vote; this link is read-only.");
+      }
+    });
+    load().catch(() => msg("Couldn't load the votes."));
+  </script>
+</body>
+</html>

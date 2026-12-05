@@ -1,9 +1,21 @@
 {
-  "name": "cloudtifact",
+  "name": "cloudy",
   "interface": {
     "displayName": "Cloudy"
   },
   "plugins": [
+    {
+      "name": "cloudy",
+      "source": {
+        "source": "local",
+        "path": "./plugins/cloudy"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
+    },
     {
       "name": "cloudtifact",
       "source": {
