@@ -1,6 +1,6 @@
 {
   "name": "pi-cloudy",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "description": "Publish pages to a stable Cloudy link, then read, fix, reply to and resolve the comments people leave on them.",
   "keywords": ["pi-package", "pi", "cloudy", "mcp", "skill", "publish", "comments"],
   "homepage": "https://usecloudy.ai",

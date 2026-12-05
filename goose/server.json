@@ -3,7 +3,7 @@
   "name": "ai.usecloudy/cloudy",
   "title": "Cloudy",
   "description": "Publish pages and docs to a stable link, then read, fix, reply to and resolve comments on them.",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "websiteUrl": "https://usecloudy.ai/docs/mcp",
   "icons": [
     {
